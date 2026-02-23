@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Google Maps Lead Scraper</h1>
+    
+    <div class="instructions">
+      <p>Search on Google Maps</p>
+      <p>Scroll to load results</p>
+      <p>Click "Scrape Leads"</p>
+    </div>
+
+    <button id="scrapeBtn">Scrape Leads</button>
+    
+    <div id="status"></div>
+    
+    <div id="results" style="display:none;">
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-label">Total Results</span>
+          <span class="stat-value" id="count">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">No Website</span>
+          <span class="stat-value" id="noWebsiteCount">0</span>
+        </div>
+      </div>
+
+      <div class="filters">
+        <h3>Filters</h3>
+        <div class="filter-row">
+          <label>
+            <input type="checkbox" id="filterNoWebsite"> No Website Only
+          </label>
+          <label>
+            Min Rating: <input type="number" id="minRating" min="0" max="5" step="0.1" placeholder="0">
+          </label>
+        </div>
+        <button id="applyFilters" class="filter-btn">Apply Filters</button>
+        <button id="resetFilters" class="filter-btn secondary">Reset</button>
+      </div>
+
+      <div class="results-header">
+        <h2>Lead Details</h2>
+        <div class="button-group">
+          <button id="exportCsv">Export CSV</button>
+          <button id="copyBtn">Copy JSON</button>
+        </div>
+      </div>
+      <div id="data"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
